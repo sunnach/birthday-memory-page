@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f101c">
+  <meta name="description" content="A birthday story, made with love.">
+  <title>Birthday Girl — A Story to Remember</title>
+  <style>
+    :root {
+      --red: #941522;
+      --deep: #650d17;
+      --paper: #f7f0e7;
+      --cream: #fffaf1;
+      --ink: #271d1a;
+      --muted: #76665d;
+      --orange: #c65a2e;
+      --line: rgba(39,29,26,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .topline {
+      background: var(--deep); color: #f8eadd; text-align: center;
+      padding: 10px 14px; font: 700 10px/1.4 Arial,sans-serif;
+      letter-spacing: .24em; text-transform: uppercase;
+    }
+    .wrap { width: min(100% - 28px, 920px); margin: 0 auto; padding: 26px 0 52px; }
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+      padding: 10px 2px; margin-bottom: 18px;
+      font: 700 10px Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .masthead span:last-child { color: var(--red); }
+    .cover {
+      position: relative; overflow: hidden; background: var(--red);
+      color: #fff4e8; padding: clamp(18px, 4vw, 36px);
+      box-shadow: 0 18px 45px rgba(73,24,20,.17);
+    }
+    .cover-title {
+      position: relative; z-index: 2; margin: 0;
+      font-size: clamp(52px, 12vw, 116px); line-height: .78;
+      font-weight: 400; letter-spacing: -.065em; text-transform: uppercase;
+      text-align: center;
+    }
+    .cover-title em {
+      display: block; margin: 8px 0 -3px;
+      font-size: .43em; line-height: 1; font-weight: 400;
+      font-style: italic; letter-spacing: -.04em; text-transform: none;
+    }
+    .cover-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 34%);
+      gap: clamp(12px, 3vw, 28px); align-items: center; margin-top: 20px;
+    }
+    .poster-frame {
+      background: #e8d8c6; padding: 7px; transform: rotate(-1deg);
+      box-shadow: 0 12px 30px rgba(35,0,0,.24);
+    }
+    .poster-frame img { display: block; width: 100%; height: auto; }
+    .cover-side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0; }
+    .date { font: 12px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .cover-side h2 {
+      margin: 20px 0; font: 800 clamp(24px, 5vw, 48px)/.95 Arial,sans-serif;
+      letter-spacing: -.06em; text-transform: uppercase;
+    }
+    .cover-side p { max-width: 230px; font: 13px/1.55 Arial,sans-serif; color: #f4d9ca; }
+    .cover-note { border-top: 1px solid rgba(255,244,232,.55); padding-top: 12px; font: 11px/1.5 Arial,sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 12px; margin-top: 24px; border-top: 1px solid rgba(255,244,232,.55); padding-top: 12px;
+      font: 700 10px Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .cover-bottom strong { font: italic 30px Georgia,serif; letter-spacing: -.04em; text-transform: none; }
+    .intro { text-align: center; padding: 42px 12px 20px; }
+    .eyebrow { color: var(--red); font: 700 10px Arial,sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .intro h2 { margin: 9px 0 8px; font-size: clamp(31px, 6vw, 48px); font-weight: 400; }
+    .intro p { max-width: 510px; margin: 0 auto; color: var(--muted); font: 14px/1.7 Arial,sans-serif; }
+    .memories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 18px; }
+    .memory-button {
+      border: 1px solid var(--line); background: var(--cream); color: var(--ink);
+      padding: 20px 12px; text-align: left; min-height: 145px; cursor: pointer;
+      transition: background .2s, transform .2s, border-color .2s;
+    }
+    .memory-button:hover { transform: translateY(-3px); border-color: var(--red); }
+    .memory-button[aria-pressed="true"] { background: var(--red); color: var(--cream); border-color: var(--red); }
+    .memory-button .number { display: block; margin-bottom: 18px; color: var(--orange); font: 700 11px Arial,sans-serif; letter-spacing: .15em; }
+    .memory-button[aria-pressed="true"] .number { color: #f2c5a9; }
+    .memory-button strong { display: block; font-size: clamp(17px, 2.5vw, 23px); font-weight: 400; }
+    .memory-button small { display: block; margin-top: 8px; opacity: .75; font: 11px Arial,sans-serif; }
+    .panel {
+      display: none; margin-top: 16px; padding: clamp(22px, 5vw, 38px);
+      background: var(--cream); border-top: 5px solid var(--red);
+      box-shadow: 0 12px 34px rgba(73,24,20,.08);
+    }
+    .panel.active { display: block; animation: rise .25s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-kicker { color: var(--red); font: 700 10px Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .panel h3 { margin: 8px 0 10px; font-size: clamp(28px, 5vw, 42px); font-weight: 400; }
+    .panel p { color: var(--muted); font: 14px/1.65 Arial,sans-serif; }
+    audio, video { display: block; width: 100%; margin-top: 20px; }
+    video { max-height: 68vh; background: #241719; }
+    .file-note { color: #8b7b70; font: 11px/1.5 Arial,sans-serif; }
+    .closing { margin-top: 38px; padding: 24px 12px 0; border-top: 1px solid var(--ink); text-align: center; }
+    .closing strong { display: block; color: var(--red); font-size: 30px; font-style: italic; font-weight: 400; }
+    .closing span { display: block; margin-top: 8px; color: var(--muted); font: 10px Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 18px, 920px); padding-top: 14px; }
+      .cover-grid { grid-template-columns: 1fr; }
+      .poster-frame { width: min(100%, 430px); margin: 0 auto; }
+      .cover-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cover-side h2 { margin: 8px 0; }
+      .cover-side p { margin: 4px 0; }
+      .cover-note { grid-column: 1 / -1; }
+      .memories { gap: 7px; }
+      .memory-button { min-height: 124px; padding: 13px 9px; }
+      .memory-button strong { font-size: 16px; }
+      .memory-button small { font-size: 10px; }
+      .memory-button .number { margin-bottom: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline">A special edition • Made with love</div>
+  <main class="wrap">
+    <div class="masthead"><span>The birthday issue</span><span>One day • A lifetime of memories</span></div>
+
+    <section class="cover" aria-label="Birthday magazine cover">
+      <h1 class="cover-title">Birthday <em>the special edition</em></h1>
+      <div class="cover-grid">
+        <div class="poster-frame">
+          <img src="assets/birthday-poster.webp" alt="The personalised birthday poster">
+        </div>
+        <div class="cover-side">
+          <div>
+            <div class="date">A day to celebrate</div>
+            <h2>Ready<br>to shine</h2>
+            <p>A celebration of you, the moments we treasure, and all the wonderful things still to come.</p>
+          </div>
+          <div class="cover-note">Three little surprises<br>One very special person</div>
+        </div>
+      </div>
+      <div class="cover-bottom"><span>Memories • Messages • Moments</span><strong>With love, always</strong></div>
+    </section>
+
+    <section class="intro">
+      <div class="eyebrow">Turn the page</div>
+      <h2>Your birthday memories</h2>
+      <p>We have saved a few things just for you. Choose a story below and enjoy.</p>
+    </section>
+
+    <nav class="memories" aria-label="Choose a birthday memory">
+      <button class="memory-button" type="button" data-target="mum" aria-controls="mum" aria-pressed="false">
+        <span class="number">01 / A MESSAGE</span><strong>From Mum</strong><small>Words from the heart ↗</small>
+      </button>
+      <button class="memory-button" type="button" data-target="dad" aria-controls="dad" aria-pressed="false">
+        <span class="number">02 / A MESSAGE</span><strong>From Dad</strong><small>A wish just for you ↗</small>
+      </button>
+      <button class="memory-button" type="button" data-target="film" aria-controls="film" aria-pressed="false">
+        <span class="number">03 / THE FEATURE</span><strong>Your film</strong><small>Press play to watch ↗</small>
+      </button>
+    </nav>
+
+    <section class="panel" id="mum" aria-live="polite">
+      <div class="panel-kicker">01 • A message from Mum</div>
+      <h3>All my love, always.</h3>
+      <p>A little birthday message, made especially for you.</p>
+      <audio controls preload="metadata"><source src="assets/mum.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
+      <div class="file-note">Add Mum's recording to the assets folder and name it <b>mum.mp3</b>.</div>
+    </section>
+
+    <section class="panel" id="dad" aria-live="polite">
+      <div class="panel-kicker">02 • A message from Dad</div>
+      <h3>A wish from the heart.</h3>
+      <p>Some special words for your very special day.</p>
+      <audio controls preload="metadata"><source src="assets/dad.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
+      <div class="file-note">Add Dad's recording to the assets folder and name it <b>dad.mp3</b>.</div>
+    </section>
+
+    <section class="panel" id="film" aria-live="polite">
+      <div class="panel-kicker">03 • The birthday feature</div>
+      <h3>A little film about you.</h3>
+      <p>Get cosy and enjoy these moments, gathered together with love.</p>
+      <video controls playsinline preload="metadata"><source src="assets/birthday-video.mp4" type="video/mp4">Your browser does not support video playback.</video>
+      <div class="file-note">Add your video to the assets folder and name it <b>birthday-video.mp4</b>.</div>
+    </section>
+
+    <footer class="closing"><strong>To be treasured forever.</strong><span>Made with all our love</span></footer>
+  </main>
+  <script>
+    const buttons = [...document.querySelectorAll(".memory-button")];
+    const panels = [...document.querySelectorAll(".panel")];
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const target = button.dataset.target;
+      panels.forEach((panel) => {
+        const selected = panel.id === target;
+        panel.classList.toggle("active", selected);
+        if (!selected) {
+          const media = panel.querySelector("audio, video");
+          if (media) media.pause();
+        }
+      });
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      document.getElementById(target).scrollIntoView({behavior: "smooth", block: "nearest"});
+    }));
+  </script>
+</body>
+</html>
